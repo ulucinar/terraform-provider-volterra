@@ -222,19 +222,7 @@ func providerConfigure(ctx context.Context, d *schema.ResourceData) (interface{}
 			return nil, diag.FromErr(fmt.Errorf("neither VES_P12_CONTENT, api_p12 bundle or api_cert/api_key is provided as provider config"))
 		}
 
-		tmp, err := os.CreateTemp(".", "volterra-cert")
-		if err != nil {
-			return nil, diag.FromErr(fmt.Errorf("error in creating temporary file : %s", err))
-		}
-
-		err = os.WriteFile(tmp.Name(), []byte(apiP12Contents), 0600)
-		if err != nil {
-			return nil, diag.FromErr(fmt.Errorf("error in writing credential on temp file : %s", err))
-		}
-
-		defer cleanupTempFile(tmp.Name())
-
-		config.apiP12File = fmt.Sprintf("file:///%s", tmp.Name())
+		config.apiP12Content = apiP12Contents
 		config.apiP12Password = os.Getenv(EnvVarP12Password)
 	}
 
@@ -252,13 +240,6 @@ func providerConfigure(ctx context.Context, d *schema.ResourceData) (interface{}
 		config.apiP12File, config.url)
 
 	return config.Client()
-}
-
-// cleanupTempFile removes the specified temporary file
-func cleanupTempFile(filePath string) {
-	if err := os.Remove(filePath); err != nil {
-		fmt.Println("Error removing temporary file:", err)
-	}
 }
 
 func getResourceMap() map[string]*schema.Resource {

@@ -6,7 +6,7 @@ package driftdetection
 
 import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"gopkg.volterra.us/stdlib/client/vesapi"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/vesapi"
 	ves_io_schema_ip_prefix_set "github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/ip_prefix_set"
 )
 

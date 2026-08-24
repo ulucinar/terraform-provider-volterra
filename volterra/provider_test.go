@@ -2,6 +2,9 @@
 package volterra
 
 import (
+	"context"
+	"encoding/base64"
+	"fmt"
 	"os"
 	"strings"
 	"testing"
@@ -27,6 +30,30 @@ func testAccPreCheck() {
 	}
 	if v := os.Getenv("VOLT_ENV"); v == "" {
 		os.Setenv("VOLT_ENV", "test")
+	}
+}
+
+func TestProviderConfigureP12ContentUsesMemory(t *testing.T) {
+	t.Setenv(EnvVarP12Content, base64.StdEncoding.EncodeToString([]byte("invalid-p12")))
+	t.Setenv(EnvVarP12Password, "password")
+	t.Setenv("VOLT_API_P12_FILE", "")
+	t.Setenv("VOLT_API_CERT", "")
+	t.Setenv("VOLT_API_KEY", "")
+
+	provider := Provider()
+	data := schema.TestResourceDataRaw(t, provider.Schema, map[string]interface{}{
+		"url": "https://example.com",
+	})
+
+	_, diagnostics := providerConfigure(context.Background(), data)
+	if !diagnostics.HasError() {
+		t.Fatal("expected invalid P12 content to fail")
+	}
+	if got := fmt.Sprint(diagnostics); !strings.Contains(got, "parse P12 client certificate") {
+		t.Fatalf("expected an in-memory P12 parse error, got: %s", got)
+	}
+	if got := fmt.Sprint(diagnostics); strings.Contains(got, "read P12 client certificate") {
+		t.Fatalf("P12 content unexpectedly used the file reader: %s", got)
 	}
 }
 
@@ -231,8 +258,10 @@ func TestProviderConfigure_WithLimiter(t *testing.T) {
 	// Set required environment variables for provider configuration
 	os.Setenv("VOLT_TENANT", "test-tenant")
 	os.Setenv("VOLT_ENV", "test")
+	os.Setenv("VOLT_API_URL", "https://test.invalid/api")
 	defer os.Unsetenv("VOLT_TENANT")
 	defer os.Unsetenv("VOLT_ENV")
+	defer os.Unsetenv("VOLT_API_URL")
 
 	testCases := []struct {
 		name          string

@@ -14,8 +14,8 @@ import (
 	"time"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"gopkg.volterra.us/stdlib/client/vesapi"
-	"gopkg.volterra.us/stdlib/server"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/server"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/vesapi"
 
 	"github.com/gogo/protobuf/proto"
 

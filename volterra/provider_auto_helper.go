@@ -5,7 +5,7 @@ package volterra
 import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 
-	"gopkg.volterra.us/stdlib/sets"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/sets"
 
 	ves_io_schema_namespace "github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/namespace"
 

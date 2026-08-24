@@ -13,8 +13,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
-	"gopkg.volterra.us/stdlib/client/vesapi"
-	"gopkg.volterra.us/stdlib/server"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/server"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/vesapi"
 
 	"github.com/gogo/protobuf/proto"
 

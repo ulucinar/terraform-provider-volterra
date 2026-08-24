@@ -17,13 +17,10 @@ import (
 	"github.com/moul/http2curl"
 	"golang.org/x/time/rate"
 
-	"gopkg.volterra.us/stdlib/client"
-	"gopkg.volterra.us/stdlib/client/vesapi"
-	"gopkg.volterra.us/stdlib/errors"
-	"gopkg.volterra.us/stdlib/server"
-	tlsutil "gopkg.volterra.us/stdlib/util/tls"
-
-	ves_io_schema_combined "github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/combined"
+	"github.com/pkg/errors"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/client"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/server"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/vesapi"
 )
 
 // Create a global rate limiter instance (the bucket)
@@ -39,6 +36,7 @@ type ProviderLimiter struct {
 // Config data for volterra provider
 type Config struct {
 	apiP12File     string
+	apiP12Content  []byte
 	apiP12Password string
 	apiCert        string
 	apiKey         string
@@ -260,13 +258,10 @@ func getclientOpts(c *Config) ([]vesapi.ConfigOpt, error) {
 		clOpts = append(clOpts, vesapi.WithCfgKey(c.apiKey))
 	}
 
-	if c.apiP12File != "" && c.apiP12Password != "" {
-		// build tlsCfg and provide otherwise client.Client will try to fetch using cert-mgr
-		tlsCfg, err := tlsutil.BuildClientTLSConfig(context.Background(), c.apiP12File, c.apiP12Password, "", "", "", "")
-		if err != nil {
-			return nil, errors.Wrapf(err, "Building TLS configuration, bundle %s", c.apiP12File)
-		}
-		clOpts = append(clOpts, vesapi.WithTLSCfg(tlsCfg))
+	if len(c.apiP12Content) > 0 && c.apiP12Password != "" {
+		clOpts = append(clOpts, vesapi.WithCfgP12Content(c.apiP12Content, c.apiP12Password))
+	} else if c.apiP12File != "" && c.apiP12Password != "" {
+		clOpts = append(clOpts, vesapi.WithCfgP12(c.apiP12File, c.apiP12Password))
 	}
 
 	if c.apiCACert != "" {
@@ -290,7 +285,7 @@ func (c *Config) Client() (*APIClient, diag.Diagnostics) {
 		}
 	}
 
-	voltAPICl, err := vesapi.NewAPIClient(c.url, ves_io_schema_combined.MDR, clOpts...)
+	voltAPICl, err := vesapi.NewAPIClient(c.url, nil, clOpts...)
 	if err != nil {
 		return nil, diag.FromErr(errors.Wrap(err, "Creating new Volterra APIClient"))
 	}

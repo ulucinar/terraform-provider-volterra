@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "operations": [
+    {
+      "operation_id": "ves.io.schema.ip_prefix_set.API.Create",
+      "http_method": "POST",
+      "internal_path": "/public/namespaces/{metadata.namespace}/ip_prefix_sets",
+      "public_path": "/api/config/namespaces/{metadata.namespace}/ip_prefix_sets",
+      "request_schema_refs": [
+        "#/definitions/ip_prefix_setCreateRequest"
+      ],
+      "response_schema_refs": [
+        {
+          "status_code": "200",
+          "refs": [
+            "#/definitions/ip_prefix_setCreateResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "ves.io.schema.ip_prefix_set.API.List",
+      "http_method": "GET",
+      "internal_path": "/public/namespaces/{metadata.namespace}/ip_prefix_sets",
+      "public_path": "/api/config/namespaces/{metadata.namespace}/ip_prefix_sets",
+      "request_schema_refs": [],
+      "response_schema_refs": [
+        {
+          "status_code": "200",
+          "refs": [
+            "#/definitions/ip_prefix_setListResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "ves.io.schema.namespace.API.Create",
+      "http_method": "POST",
+      "internal_path": "/public/namespaces",
+      "public_path": "/api/web/namespaces",
+      "request_schema_refs": [
+        "#/definitions/namespaceCreateRequest"
+      ],
+      "response_schema_refs": [
+        {
+          "status_code": "200",
+          "refs": [
+            "#/definitions/namespaceCreateResponse"
+          ]
+        }
+      ]
+    },
+    {
+      "operation_id": "ves.io.schema.namespace.API.List",
+      "http_method": "GET",
+      "internal_path": "/public/namespaces",
+      "public_path": "/api/web/namespaces",
+      "request_schema_refs": [],
+      "response_schema_refs": [
+        {
+          "status_code": "200",
+          "refs": [
+            "#/definitions/namespaceListResponse"
+          ]
+        }
+      ]
+    }
+  ]
+}

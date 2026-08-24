@@ -14,8 +14,8 @@ import (
 
 	"github.com/gogo/protobuf/types"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
-	"gopkg.volterra.us/stdlib/codec"
-	"gopkg.volterra.us/stdlib/svcfw"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/codec"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/svcfw"
 	ves_io_schema_api_credential "github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/api_credential"
 )
 

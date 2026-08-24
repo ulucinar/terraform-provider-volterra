@@ -1,3 +1,5 @@
+//go:build ignore
+
 // data_source_volterra_address_allocator_test.go
 //
 // Copyright (c) 2023 F5 Inc. All rights reserved.

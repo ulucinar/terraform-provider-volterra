@@ -13,7 +13,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
-	"gopkg.volterra.us/stdlib/codec"
+	"github.com/volterraedge/terraform-provider-volterra/internal/compat/codec"
 
 	"github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/views"
 	"github.com/volterraedge/terraform-provider-volterra/pbgo/extschema/schema/views/aws_vpc_site"
